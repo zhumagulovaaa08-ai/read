@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Mixlass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffe6cc; /* Светло-оранжевый фон */
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff8c00; /* Темно-оранжевый цвет */
+        }
+        .header p {
+            font-size: 1rem;
+            color: #555;
+            margin-top: 0.5rem;
+        }
+        .content-card {
+            background-color: #fafafa;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .text-block {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .text-block img {
+            border-radius: 0.5rem;
+            max-width: 150px;
+            height: auto;
+        }
+        .text-block h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ff8c00;
+        }
+        .text-block p {
+            font-size: 1rem;
+            color: #444;
+        }
+        .task-section {
+            margin-top: 2rem;
+            border-top: 2px solid #ff8c00;
+            padding-top: 1.5rem;
+        }
+        .task-section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ff8c00;
+            margin-bottom: 1rem;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background-color: #ff8c00;
+            color: #fff;
+            font-weight: 500;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .input-group label {
+            font-weight: 500;
+            color: #ff8c00;
+        }
+        .input-group input[type="text"] {
+            flex-grow: 1;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+            background-color: #f0f0f0;
+        }
+        .true-false-options {
+            display: flex;
+            gap: 1rem;
+        }
+        .true-false-options input[type="radio"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #ff8c00;
+            border-radius: 50%;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+        }
+        .true-false-options input[type="radio"]:checked:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0.75rem;
+            height: 0.75rem;
+            background-color: #ff8c00;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .true-false-options label {
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .true-false-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .btn-check {
+            background-color: #ff8c00;
+            color: #fff;
+        }
+        .btn-check:hover {
+            background-color: #e67300;
+            transform: translateY(-2px);
+        }
+        .btn-reset {
+            background-color: #f0f0f0;
+            color: #ff8c00;
+            border: 2px solid #ff8c00;
+        }
+        .btn-reset:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .correct-answer-text {
+            font-weight: 500;
+        }
+        .explanation {
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>English with Mixlass</h1>
+            <p>LEARN. SHARE. CONNECT</p>
+        </div>
+
+        <!-- Текст из блога -->
+        <div class="content-card">
+            <div class="text-block">
+                <div>
+                    <h2>Sandra Martínez is from Bogotá in Colombia.</h2>
+                    <p>'I'm a student at Cambridge University. It's a great university. At the weekend, I'm a waiter in a French restaurant. I'm very happy in Cambridge.'</p>
+                </div>
+            </div>
+            <div class="text-block">
+                <div>
+                    <h2>Rob Marshall is from Birmingham in the UK.</h2>
+                    <p>'From Monday to Friday, I'm an office worker. It's not difficult, but the money isn't very good.'</p>
+                </div>
+            </div>
+            <div class="text-block">
+                <div>
+                    <h2>Kasia Wójcik is from Kraków in Poland.</h2>
+                    <p>'I'm a doctor at a big hospital here in London. My job is very difficult, but it's great!'</p>
+                </div>
+            </div>
+            <div class="text-block">
+                <div>
+                    <h2>Charlie Cox is from New York in the USA.</h2>
+                    <p>'I'm a digital designer for an Italian company and I'm also an artist. London is a great city and I'm very happy with my jobs!'</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание B: Заполнить таблицу -->
+        <div class="task-section">
+            <h3>B Complete the table with information from the blog.</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>name</th>
+                            <th>nationality</th>
+                            <th>job or jobs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" class="name-input" data-correct="Sandra Martínez"></td>
+                            <td><input type="text" class="nationality-input" data-correct="Colombian"></td>
+                            <td><input type="text" class="job-input" data-correct="student and waiter"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="name-input" data-correct="Rob Marshall"></td>
+                            <td><input type="text" class="nationality-input" data-correct="British"></td>
+                            <td><input type="text" class="job-input" data-correct="office worker"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="name-input" data-correct="Kasia Wójcik"></td>
+                            <td><input type="text" class="nationality-input" data-correct="Polish"></td>
+                            <td><input type="text" class="job-input" data-correct="doctor"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="name-input" data-correct="Charlie Cox"></td>
+                            <td><input type="text" class="nationality-input" data-correct="American"></td>
+                            <td><input type="text" class="job-input" data-correct="digital designer and artist"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Задание C: Правда или ложь -->
+        <div class="task-section">
+            <h3>C Read the blog again. Are the statements True (T) or False (F)?</h3>
+            <form id="true-false-form">
+                <div class="true-false-item">
+                    <p>1. Sandra is Argentinian.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q1" id="q1-t" value="true">
+                        <label for="q1-t">True (T)</label>
+                        <input type="radio" name="q1" id="q1-f" value="false" data-correct="false">
+                        <label for="q1-f">False (F)</label>
+                    </div>
+                </div>
+                <div class="true-false-item">
+                    <p>2. She's a student at Cambridge University.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q2" id="q2-t" value="true" data-correct="true">
+                        <label for="q2-t">True (T)</label>
+                        <input type="radio" name="q2" id="q2-f" value="false">
+                        <label for="q2-f">False (F)</label>
+                    </div>
+                </div>
+                <div class="true-false-item">
+                    <p>3. She isn't happy in Cambridge.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q3" id="q3-t" value="true">
+                        <label for="q3-t">True (T)</label>
+                        <input type="radio" name="q3" id="q3-f" value="false" data-correct="false">
+                        <label for="q3-f">False (F)</label>
+                    </div>
+                </div>
+                <div class="true-false-item">
+                    <p>4. Rob is British.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q4" id="q4-t" value="true" data-correct="true">
+                        <label for="q4-t">True (T)</label>
+                        <input type="radio" name="q4" id="q4-f" value="false">
+                        <label for="q4-f">False (F)</label>
+                    </div>
+                </div>
+                <div class="true-false-item">
+                    <p>5. He's an office worker at the weekend.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q5" id="q5-t" value="true">
+                        <label for="q5-t">True (T)</label>
+                        <input type="radio" name="q5" id="q5-f" value="false" data-correct="false">
+                        <label for="q5-f">False (F)</label>
+                    </div>
+                </div>
+                <div class="true-false-item">
+                    <p>6. His job is difficult.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q6" id="q6-t" value="true">
+                        <label for="q6-t">True (T)</label>
+                        <input type="radio" name="q6" id="q6-f" value="false" data-correct="false">
+                        <label for="q6-f">False (F)</label>
+                    </div>
+                </div>
+                <div class="true-false-item">
+                    <p>7. Kasia is a nurse at a big hospital.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q7" id="q7-t" value="true">
+                        <label for="q7-t">True (T)</label>
+                        <input type="radio" name="q7" id="q7-f" value="false" data-correct="false">
+                        <label for="q7-f">False (F)</label>
+                    </div>
+                </div>
+                <div class="true-false-item">
+                    <p>8. Her job isn't very difficult.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q8" id="q8-t" value="true">
+                        <label for="q8-t">True (T)</label>
+                        <input type="radio" name="q8" id="q8-f" value="false" data-correct="false">
+                        <label for="q8-f">False (F)</label>
+                    </div>
+                </div>
+                <div class="true-false-item">
+                    <p>9. Charlie is Italian.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q9" id="q9-t" value="true">
+                        <label for="q9-t">True (T)</label>
+                        <input type="radio" name="q9" id="q9-f" value="false" data-correct="false">
+                        <label for="q9-f">False (F)</label>
+                    </div>
+                </div>
+                <div class="true-false-item">
+                    <p>10. He is happy with his jobs.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q10" id="q10-t" value="true" data-correct="true">
+                        <label for="q10-t">True (T)</label>
+                        <input type="radio" name="q10" id="q10-f" value="false">
+                        <label for="q10-f">False (F)</label>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-check" onclick="checkAnswers()">Проверить</button>
+            <button class="btn btn-reset" onclick="resetForm()">Сбросить</button>
+        </div>
+
+    </div>
+
+    <script>
+        const answersTable = {
+            "Sandra Martínez": "Colombian",
+            "Rob Marshall": "British",
+            "Kasia Wójcik": "Polish",
+            "Charlie Cox": "American"
+        };
+        const explanationsTable = {
+            "Sandra Martínez": "Sandra is from Bogotá in Colombia, so her nationality is Colombian.",
+            "Rob Marshall": "Rob is from the UK, so he is British.",
+            "Kasia Wójcik": "Kasia is from Kraków in Poland, so she is Polish.",
+            "Charlie Cox": "Charlie is from New York in the USA, so he is American."
+        };
+        const correctJobs = {
+            "Sandra Martínez": "student and waiter",
+            "Rob Marshall": "office worker",
+            "Kasia Wójcik": "doctor",
+            "Charlie Cox": "digital designer and artist"
+        };
+        const trueFalseAnswers = {
+            'q1': { correct: 'false', explanation: 'Sandra is from Colombia, not Argentina.' },
+            'q2': { correct: 'true', explanation: 'The text states, "I\'m a student at Cambridge University."' },
+            'q3': { correct: 'false', explanation: 'The text states, "I\'m very happy in Cambridge."' },
+            'q4': { correct: 'true', explanation: 'Rob is from the UK, which means he is British.' },
+            'q5': { correct: 'false', explanation: 'Rob is an office worker from Monday to Friday. He is a waiter on the weekend.' },
+            'q6': { correct: 'false', explanation: 'The text states, "It\'s not difficult, but the money isn\'t very good."' },
+            'q7': { correct: 'false', explanation: 'Kasia is a doctor, not a nurse.' },
+            'q8': { correct: 'false', explanation: 'The text states, "My job is very difficult."' },
+            'q9': { correct: 'false', explanation: 'Charlie is from New York in the USA, not Italy. He works for an Italian company.' },
+            'q10': { correct: 'true', explanation: 'The text states, "I\'m very happy with my jobs!"' }
+        };
+
+        function normalizeText(text) {
+            return text.toLowerCase().trim().replace(/['".,?!;]/g, '').replace(/\s+/g, ' ');
+        }
+
+        function createFeedbackElement(isCorrect, message) {
+            const div = document.createElement('div');
+            div.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+            div.innerHTML = message;
+            return div;
+        }
+
+        function checkAnswers() {
+            const allInputs = document.querySelectorAll('input[type="text"]');
+            allInputs.forEach(input => {
+                const parentCell = input.closest('td');
+                const correctValue = input.dataset.correct;
+                const userValue = input.value;
+                const isCorrect = normalizeText(userValue) === normalizeText(correctValue);
+
+                if (parentCell.querySelector('.feedback')) {
+                    parentCell.querySelector('.feedback').remove();
+                }
+                
+                if (isCorrect) {
+                    const message = 'Ответ правильный.';
+                    parentCell.appendChild(createFeedbackElement(true, message));
+                } else {
+                    const message = `<span class="correct-answer-text">Правильный ответ: ${correctValue}</span>`;
+                    parentCell.appendChild(createFeedbackElement(false, message));
+                }
+            });
+
+            const trueFalseForm = document.getElementById('true-false-form');
+            const allQuestions = trueFalseForm.querySelectorAll('.true-false-item');
+            
+            allQuestions.forEach((item, index) => {
+                const questionNumber = index + 1;
+                const questionName = `q${questionNumber}`;
+                const correct = trueFalseAnswers[questionName].correct;
+                const explanation = trueFalseAnswers[questionName].explanation;
+                
+                const selected = item.querySelector(`input[name="${questionName}"]:checked`);
+                const isCorrect = selected ? selected.value === correct : false;
+
+                if (item.querySelector('.feedback')) {
+                    item.querySelector('.feedback').remove();
+                }
+
+                if (isCorrect) {
+                    const message = 'Ответ правильный.';
+                    item.appendChild(createFeedbackElement(true, message));
+                } else {
+                    const message = `<span class="correct-answer-text">Правильный ответ: ${correct === 'true' ? 'True (T)' : 'False (F)'}</span> <br> <span class="explanation">${explanation}</span>`;
+                    item.appendChild(createFeedbackElement(false, message));
+                }
+            });
+        }
+
+        function resetForm() {
+            const allInputs = document.querySelectorAll('input[type="text"]');
+            allInputs.forEach(input => {
+                input.value = '';
+                const parentCell = input.closest('td');
+                if (parentCell.querySelector('.feedback')) {
+                    parentCell.querySelector('.feedback').remove();
+                }
+            });
+
+            const trueFalseForm = document.getElementById('true-false-form');
+            const allRadioButtons = trueFalseForm.querySelectorAll('input[type="radio"]');
+            allRadioButtons.forEach(radio => {
+                radio.checked = false;
+            });
+            const allItems = trueFalseForm.querySelectorAll('.true-false-item');
+            allItems.forEach(item => {
+                if (item.querySelector('.feedback')) {
+                    item.querySelector('.feedback').remove();
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
